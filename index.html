@@ -584,7 +584,8 @@ input[type=color]{width:42px;height:38px;border:1px solid var(--line);border-rad
   </section>
 </div>
 <div id="gate" class="pop" hidden><div class="pop-card gate-card">
-  <h2>دوري الحُفّاظ</h2>
+  <img src="logo.png" alt="شعار نوابغ المستقبل" style="width:120px;align-self:center;background:#fff;border-radius:14px;padding:6px">
+  <h2 style="text-align:center">دوري نوابغ المستقبل</h2>
   <div id="g-pick" class="gate-step"><p class="muted" style="margin:0">اختر مدرستك، أو أنشئ حسابًا لمدرسة جديدة.</p>
     <div id="g-schools" class="chips"></div>
     <button id="g-new-btn" class="btn" type="button">+ مدرسة جديدة</button></div>
@@ -1391,7 +1392,7 @@ $('m-body').onclick = async ev => { const b = ev.target.closest('[data-rm]'); if
   body.dataset.arm = ''; try { await S.db.doc('students/' + id).delete(); } catch (e) {} };
 
 // ---- تحديث تلقائي لنسخة GitHub: الصفحة المفتوحة منذ الصباح تأخذ آخر إصدار وحدها ----
-const BUILD = '20261128003245';
+const BUILD = '20261128003347';
 if (BUILD !== 'dev') setInterval(async () => {
   try {
     const v = (await fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.text())).trim();
