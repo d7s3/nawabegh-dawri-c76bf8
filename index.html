@@ -570,10 +570,10 @@ input[type=color]{width:42px;height:38px;border:1px solid var(--line);border-rad
       </div>
       <div class="card">
         <h2>رابط الأسرة</h2>
-        <p class="muted" style="margin:0">رمز مشاهدة يُعطى للأهالي: يرون لوحة السباق وبطاقة ابنهم لحظة بلحظة، ولا يستطيعون تسجيل أي شيء. يختلف عن رمز المعلمين.</p>
-        <div class="row"><input id="vp-pin" class="tname" inputmode="numeric" autocomplete="off" placeholder="رمز الأسرة (٦ أرقام فأكثر)" aria-label="رمز الأسرة"><button id="vp-save" class="btn primary" type="button">احفظ رمز الأسرة</button></div>
+        <p class="muted" style="margin:0">افتح اللوحة للأهالي: يدخلون من الرابط بلا رمز، فيرون لوحة السباق وبطاقة ابنهم لحظة بلحظة، ولا يستطيعون تسجيل أي شيء.</p>
+        <div class="row"><button id="pub-on" class="btn primary" type="button">افتح اللوحة للأهالي</button><button id="pub-off" class="btn" type="button">أغلقها</button></div>
         <p id="vp-msg" class="msg" role="status"></p>
-        <textarea id="vp-share" readonly hidden style="min-height:90px"></textarea>
+        <textarea id="vp-share" readonly style="min-height:80px"></textarea>
       </div>
       <div class="card">
         <h2>المفاجآت وتحديات اليوم</h2>
@@ -960,18 +960,14 @@ function renderFamily(){
     <div class="card"><h2>ما سجّله اليوم</h2><ul class="today">${todays.length ? todays.map(e => `<li><span class="muted">${esc(entryText(e))}</span>${e.pts ? `<b class="num" style="color:var(--ok)">+${n(e.pts)}</b>` : ''}</li>`).join('') : '<li class="empty">لم يُسجَّل له شيء اليوم بعد.</li>'}</ul></div>`;
 }
 $('fam-child').onchange = e => { lsSet(CHILD_KEY, e.target.value || null); renderFamily(); };
-$('vp-save').onclick = async () => {
-  const viewPin = toEn($('vp-pin').value.trim()), teacherPin = lsGet(CRED_KEY);
-  if (!/^\d{6,12}$/.test(viewPin)) return setMsg('vp-msg', 'الرمز ٦ أرقام على الأقل، أرقام فقط.', 'err');
-  if (!teacherPin) return setMsg('vp-msg', 'ادخل برمز المعلمين أولًا.', 'err');
-  try {
-    const r = await fetch(SHEET_API, { method: 'POST', body: JSON.stringify({ op: 'setViewPin', school: SCHOOL.school, pin: teacherPin, viewPin }) }).then(x => x.json());
-    if (r.error) throw r;
-    setMsg('vp-msg', 'حُفظ رمز الأسرة. انسخ الرسالة وأرسلها للأهالي.', 'good');
-    $('vp-share').hidden = false;
-    $('vp-share').value = 'دوري نوابغ المستقبل 🏆\nتابع ابنك ولوحة السباق لحظة بلحظة:\n' + location.origin + location.pathname + '#family\nرمز الأسرة: ' + viewPin;
-  } catch (e) { setMsg('vp-msg', ({ same_pin: 'رمز الأسرة يجب أن يختلف عن رمز المعلمين.', weak_pin: 'الرمز ٦ أرقام على الأقل.', read_only: 'هذا الجهاز دخل برمز الأسرة؛ ادخل برمز المعلمين.' })[e?.error] || 'تعذّر الحفظ، تحقق من الإنترنت.', 'err'); }
+$('vp-share').value = 'دوري نوابغ المستقبل 🏆\nتابع ابنك ولوحة السباق لحظة بلحظة:\n' + location.origin + location.pathname + '#family';
+const setPublic = async on => {
+  const teacherPin = lsGet(CRED_KEY); if (!teacherPin) return setMsg('vp-msg', 'ادخل برمز المعلمين أولًا.', 'err');
+  try { const r = await fetch(SHEET_API, { method: 'POST', body: JSON.stringify({ op: 'setPublicRead', school: SCHOOL.school, pin: teacherPin, on }) }).then(x => x.json());
+    if (r.error) throw r; setMsg('vp-msg', on ? 'فُتحت اللوحة للأهالي. انسخ الرسالة وأرسلها لهم.' : 'أُغلقت اللوحة؛ لا يدخل إلا المعلمون برمزهم.', 'good'); }
+  catch (e) { setMsg('vp-msg', 'تعذّر الحفظ، حاول مرة أخرى.', 'err'); }
 };
+$('pub-on').onclick = () => setPublic(true); $('pub-off').onclick = () => setPublic(false);
 
 // ---- تحديات الفصول ----
 const METRICS = { rev: 'صفحة مراجعة', hifz: 'صفحة حفظ', bayt: 'بيتًا', points: 'نقطة', home: 'تسميعًا منزليًا' };
@@ -1504,7 +1500,7 @@ $('m-body').onclick = async ev => { const b = ev.target.closest('[data-rm]'); if
   body.dataset.arm = ''; try { await S.db.doc('students/' + id).delete(); } catch (e) {} };
 
 // ---- تحديث تلقائي لنسخة GitHub: الصفحة المفتوحة منذ الصباح تأخذ آخر إصدار وحدها ----
-const BUILD = '20261128064212';
+const BUILD = '20261128064622';
 if (BUILD !== 'dev') setInterval(async () => {
   try {
     const v = (await fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.text())).trim();
@@ -1582,7 +1578,7 @@ function gate(){
   });
 }
 function showSchool(){}
-$('switch-school').onclick = () => { lsSet(CRED_KEY, null); location.reload(); };
+$('switch-school').onclick = async () => { if (S.role === 'viewer'){ const c = await gate(); lsSet(CRED_KEY, c.pin); } else lsSet(CRED_KEY, null); location.reload(); };
 function attach(db){
   const timer = setTimeout(() => { S.ready = true; renderAll(); }, 10000);
   S.db = db; const seen = { classes: 0, teams: 0, students: 0, entries: 0, settings: 0 };
@@ -1616,12 +1612,18 @@ function attach(db){
   let db = null; try { db = await window.claude?.use?.('db'); } catch (e) {}
   if (db) return attach(db);
   if (!SHEET_API.startsWith('https://')){ S.ready = true; renderAll(); return; }
-  let cred = savedCred() || await gate();
-  let who = await sheetDb(SHEET_API, cred.school, cred.pin).check().catch(() => ({}));
-  if (who.error === 'pin'){ lsSet(CRED_KEY, null); cred = await gate(); who = await sheetDb(SHEET_API, cred.school, cred.pin).check().catch(() => ({})); }
+  let cred = savedCred(), who = {};
+  if (!cred){
+    // لوحة مفتوحة للأهالي: تُقرأ بلا رمز، والمعلم يدخل برمزه من زر «دخول المعلمين»
+    who = await sheetDb(SHEET_API, SCHOOL.school, '').check().catch(() => ({}));
+    cred = who.role === 'viewer' ? { ...SCHOOL, pin: '' } : await gate();
+  }
+  if (cred.pin) who = await sheetDb(SHEET_API, cred.school, cred.pin).check().catch(() => ({}));
+  if (who.error === 'pin' && cred.pin){ lsSet(CRED_KEY, null); cred = await gate(); who = await sheetDb(SHEET_API, cred.school, cred.pin).check().catch(() => ({})); }
   // رمز الأسرة يفتح اللوحة وبطاقة الابن للقراءة فقط
   S.role = who.role || 'teacher';
   document.body.classList.toggle('viewer', S.role === 'viewer');
+  $('switch-school').hidden = false; $('switch-school').textContent = S.role === 'viewer' ? 'دخول المعلمين' : 'خروج';
   if (S.role === 'viewer' && (!location.hash || STAFF_VIEWS.includes(location.hash.slice(1)))) location.hash = '#family';
   route();
   CLS_KEY = 'hifz-league-cls:' + cred.school;
