@@ -632,6 +632,14 @@ input[type=color]{width:42px;height:38px;border:1px solid var(--line);border-rad
 <div id="pop" class="pop" hidden><div id="pop-card" class="pop-card"></div></div>
 
 <script>
+// Once the Nawabegh platform carries the league, families and the hall screen follow it there; until then this page stays.
+(() => {
+  const PLATFORM = 'https://nawabegh.rasikhalelm.org', to = { '#family': '/dawri', '#board': '/dawri/board', '': '/dawri/board' }[location.hash];
+  if (to === undefined) return;
+  fetch(PLATFORM + '/dawri/status', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j && j.ok) location.replace(PLATFORM + to); }).catch(() => {});
+})();
+</script>
+<script>
 (() => {
 const TEAM_DEF = [
   ['t1','فريق ابن مسعود','#2F7FC1'],['t2','فريق أُبيّ بن كعب','#E0702C'],
@@ -1495,7 +1503,7 @@ $('m-body').onclick = async ev => { const b = ev.target.closest('[data-rm]'); if
   body.dataset.arm = ''; try { await S.db.doc('students/' + id).delete(); } catch (e) {} };
 
 // ---- تحديث تلقائي لنسخة GitHub: الصفحة المفتوحة منذ الصباح تأخذ آخر إصدار وحدها ----
-const BUILD = '20261128070235';
+const BUILD = '20261128200727';
 if (BUILD !== 'dev') setInterval(async () => {
   try {
     const v = (await fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.text())).trim();
