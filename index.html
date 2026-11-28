@@ -92,6 +92,26 @@ nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow
 .vrow.kids .rk{font-size:1rem}
 .vrow.kids .vcol.top3 .rk{color:var(--gold)}
 .countdown{font-weight:800;color:var(--gold)}
+.viewer .staff{display:none!important}
+.cup{display:flex;flex-direction:column;gap:12px}
+.cup-row{display:grid;grid-template-columns:2em minmax(0,11em) 1fr auto;gap:12px;align-items:center}
+.cup-row .rk{font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--arena-muted);text-align:center}
+.cup-row.first .rk{color:var(--gold)}
+.cup-row b{font-family:var(--display);font-size:1.15rem}
+.cup-row .bar{height:22px;border-radius:99px;background:rgb(255 255 255/.1);overflow:hidden}
+.cup-row .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3FBFAE,#9BE7DC);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.cup-row.first .bar i{background:linear-gradient(90deg,var(--gold),#F7B7A6);box-shadow:0 0 18px rgb(236 106 78/.6)}
+.cup-row .v{font-family:var(--display);font-weight:900;font-size:1.25rem}
+.cup-row small{display:block;color:var(--arena-muted);font-size:.75rem;font-weight:600}
+.fam{display:flex;flex-direction:column;gap:14px}
+.fam-head{border-radius:22px;padding:20px;color:#fff;background:linear-gradient(135deg,var(--c),#0B3F39);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.fam-head h2{color:#fff;font-size:clamp(1.6rem,4vw,2.4rem)}
+.fam-head .lv{background:rgb(255 255 255/.18);border-radius:99px;padding:4px 14px;font-weight:800}
+.fam-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.fam-tiles div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.fam-tiles b{display:block;font-family:var(--display);font-weight:900;font-size:1.8rem;color:var(--green)}
+.fam-tiles small{color:var(--muted);font-weight:600}
+.fam-rival{background:var(--gold-soft);border:2px solid var(--gold);border-radius:16px;padding:12px 16px;font-weight:800;font-size:1.05rem}
 .daily-bar{background:linear-gradient(90deg,var(--gold),#F5A28E);color:#2B0F08;border-radius:16px;padding:10px 18px;font-family:var(--display);font-weight:800;font-size:clamp(1rem,2vw,1.35rem);text-align:center}
 .ch-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
 .ch-card{background:var(--surface);border:2px solid var(--gold);border-radius:18px;padding:14px 18px;display:flex;flex-direction:column;gap:10px}
@@ -104,7 +124,7 @@ nav a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow
 .ch-row b{font-family:var(--display)}
 .sp-wheel{background:linear-gradient(135deg,var(--green),#0B3F39);min-height:190px}
 .sp-wheel .s{color:#FFE3DA}
-.board-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.board-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
 .gold-bar{background:linear-gradient(90deg,#B8860B,#F2C94C,#B8860B);color:#2A1E00;border-radius:16px;padding:12px 18px;font-family:var(--display);font-weight:900;font-size:clamp(1rem,2.2vw,1.5rem);text-align:center;box-shadow:0 0 30px rgb(242 201 76/.45);animation:shine 2.4s ease-in-out infinite}
 @keyframes shine{50%{box-shadow:0 0 50px rgb(242 201 76/.75)}}
 .goal{display:flex;flex-direction:column;gap:8px}
@@ -249,7 +269,7 @@ input[type=color]{width:42px;height:38px;border:1px solid var(--line);border-rad
   <header class="top">
     <div class="brand"><img id="brand-logo" src="logo.png" alt="شعار نوابغ المستقبل"><div><b>دوري <em>نوابغ</em></b><span>مسابقة الحفظ والمراجعة · <span class="school-name">نوابغ المستقبل</span> <button id="switch-school" type="button" class="linkish" hidden>تبديل المدرسة</button></span></div></div>
     <nav aria-label="أقسام المسابقة">
-      <a href="#board">لوحة السباق</a><a href="#record">تسجيل التسميع</a><a href="#daily">نقاط اليوم</a><a href="#duel">المبارزة</a><a href="#challenges">تحديات الفصول</a><a href="#surprises">المفاجآت</a><a href="#students">الطلاب</a><a href="#totals">مجموع الصفحات</a><a href="#rules">القوانين</a><a href="#setup">الإعداد</a>
+      <a href="#board">لوحة السباق</a><a href="#family">ابني</a><a class="staff" href="#record">تسجيل التسميع</a><a class="staff" href="#daily">نقاط اليوم</a><a class="staff" href="#duel">المبارزة</a><a class="staff" href="#challenges">تحديات الفصول</a><a class="staff" href="#surprises">المفاجآت</a><a class="staff" href="#students">الطلاب</a><a href="#totals">مجموع الصفحات</a><a href="#rules">القوانين</a><a class="staff" href="#setup">الإعداد</a>
     </nav>
     <label id="cls-wrap" class="clsel" hidden><span>الفصل</span><select id="cls" class="sel" aria-label="الفصل"></select></label>
   </header>
@@ -268,9 +288,11 @@ input[type=color]{width:42px;height:38px;border:1px solid var(--line);border-rad
     <div id="daily-box" class="daily-bar" hidden></div>
     <div id="goal-box" class="arena goal" hidden></div>
     <div id="ch-board" class="ch-board"></div>
+    <div id="cup-box" class="arena" hidden><h2>كأس الفصول <small>متوسط نقاط الطالب في كل فصل هذا الأسبوع</small></h2><div id="cup" class="cup"></div></div>
     <div class="arena"><h2>الفرق <small id="lead-line"></small></h2><div id="lanes" class="vrow"></div></div>
     <div class="arena"><h2 id="sr-t">سباق الطلاب</h2><div id="srace" class="vrow kids"></div></div>
     <div class="board-foot">
+      <div class="card"><h2>صاعدو اليوم</h2><ol id="risers" class="stars"></ol></div>
       <div class="card"><h2 id="stars-t">نجوم الأسبوع</h2><ol id="stars" class="stars"></ol></div>
       <div class="card"><h2>الأرقام القياسية</h2><ul id="recs" class="recs"></ul></div>
       <div class="card"><h2>آخر التسميعات</h2><ul id="feed" class="feed"></ul></div>
@@ -344,6 +366,12 @@ input[type=color]{width:42px;height:38px;border:1px solid var(--line);border-rad
         <li><b>السنن:</b> صلّى الضحى، أو سنة الفجر، أو سنة الظهر القبلية، أو البعدية، أو سنة العصر، أو سنة المغرب. لكل سنة خانتها.</li>
       </ul>
     </div>
+  </section>
+
+  <section id="v-family" class="view" hidden>
+    <div class="card"><label class="row" style="gap:10px"><b>اختر ابنك</b><select id="fam-child" class="sel" aria-label="الطالب"></select></label>
+      <p class="muted" style="margin:0">تتحدث البطاقة وحدها لحظة بلحظة، ويظهر لك كل ما يكسبه ابنك وقت تسجيله.</p></div>
+    <div id="fam-card" class="fam"></div>
   </section>
 
   <section id="v-challenges" class="view" hidden>
@@ -539,6 +567,13 @@ input[type=color]{width:42px;height:38px;border:1px solid var(--line);border-rad
         <textarea id="a-names" aria-label="أسماء الطلاب"></textarea>
         <div class="row"><select id="a-team" class="sel" aria-label="الفريق"></select><button id="a-add" class="btn primary" type="button">أضف الطلاب</button></div>
         <p id="a-msg" class="msg" role="status"></p>
+      </div>
+      <div class="card">
+        <h2>رابط الأسرة</h2>
+        <p class="muted" style="margin:0">رمز مشاهدة يُعطى للأهالي: يرون لوحة السباق وبطاقة ابنهم لحظة بلحظة، ولا يستطيعون تسجيل أي شيء. يختلف عن رمز المعلمين.</p>
+        <div class="row"><input id="vp-pin" class="tname" inputmode="numeric" autocomplete="off" placeholder="رمز الأسرة (٦ أرقام فأكثر)" aria-label="رمز الأسرة"><button id="vp-save" class="btn primary" type="button">احفظ رمز الأسرة</button></div>
+        <p id="vp-msg" class="msg" role="status"></p>
+        <textarea id="vp-share" readonly hidden style="min-height:90px"></textarea>
       </div>
       <div class="card">
         <h2>المفاجآت وتحديات اليوم</h2>
@@ -749,6 +784,7 @@ function weekLeft(){
   return ['باقي ٤ أيام على نهاية السباق','باقي ٣ أيام على نهاية السباق','باقي يومان على نهاية السباق','غدًا آخر يوم في السباق','اليوم آخر يوم في السباق!'][d];
 }
 function renderBoard(){
+  renderCup(); renderRisers();
   const wk = weekRange(), r = S.range === 'week' ? wk : seasonRange();
   $('b-sub').innerHTML = S.range === 'week' ? 'من ' + esc(dayName(wk[0])) + ' إلى ' + esc(dayName(wk[1])) + ' · <span class="countdown">' + weekLeft() + '</span>' : esc(S.settings.start ? 'منذ ' + dayName(S.settings.start) : 'كل النقاط منذ البداية');
   const { stu, teams } = compute(r);
@@ -862,6 +898,80 @@ function ttPreset(p){
   [T.from, T.to] = p === 'yesterday' ? [sh(today(), -1), sh(today(), -1)] : p === 'week' ? [wk, today()] : p === 'last-week' ? [sh(wk, -7), sh(wk, -1)] : p === 'month' ? [ymd(new Date(d.getFullYear(), d.getMonth(), 1)), today()] : [today(), today()];
   renderTotals();
 }
+
+// ---- كأس الفصول وصاعدو اليوم وبطاقة الأسرة ----
+function classCup(r){
+  const { stu } = compute(r);
+  return R.classes.map(c => {
+    const tids = new Set(S.teams.filter(t => t.cls === c.id).map(t => t.id)), studs = S.students.filter(st => tids.has(st.team));
+    const teamPts = S.entries.filter(e => isTeamEntry(e) && tids.has(e.team) && inRange(e.date, r)).reduce((x, e) => x + (e.pts || 0), 0);
+    const sum = studs.reduce((x, st) => x + (stu[st.id] || 0), 0) + teamPts;
+    return { id: c.id, name: c.name, size: studs.length, avg: studs.length ? sum / studs.length : 0 };
+  }).filter(c => c.size).sort((a, b) => b.avg - a.avg);
+}
+function renderCup(){
+  const cup = S.demo ? [] : classCup(weekRange());
+  $('cup-box').hidden = cup.length < 2;
+  if (cup.length < 2) return;
+  const top = Math.max(1, ...cup.map(c => c.avg));
+  $('cup').innerHTML = cup.map((c, i) => { const prev = cup[i - 1];
+    const chase = i === 0 ? (cup[1] && c.avg > cup[1].avg ? 'متقدم بفارق ' + pg(c.avg - cup[1].avg) + ' للطالب' : '')
+      : prev.avg === c.avg ? 'متعادل مع ' + prev.name : 'باقي ' + pg(prev.avg - c.avg) + ' للطالب ليتجاوز ' + prev.name;
+    return `<div class="cup-row${i === 0 && c.avg > 0 ? ' first' : ''}" data-cls="${esc(c.id)}"><span class="rk num">${n(i + 1)}</span><b>${esc(c.name)}<small>${n(c.size)} طلاب${chase ? ' · ' + esc(chase) : ''}</small></b><span class="bar"><i style="width:${Math.max(2, c.avg / top * 100)}%"></i></span><span class="v num">${pg(c.avg)}</span></div>`; }).join('');
+}
+function renderRisers(){
+  const td = compute([today(), today()]).stu;
+  const top = S.students.map(st => ({ st, p: td[st.id] || 0 })).filter(x => x.p > 0).sort((a, b) => b.p - a.p).slice(0, 5);
+  $('risers').innerHTML = top.length ? top.map((x, i) => { const t = teamById(x.st.team);
+    return `<li><span class="medal" style="background:${['#EC6A4E', '#F28B72', '#F5A28E', '#FBC4B6', '#FBE8DA'][i]}">${n(i + 1)}</span><span><b>${esc(x.st.name)}</b><br><small class="muted"><span class="dot" style="--c:${t?.color || '#999'}"></span>${esc(t?.name || '')}</small></span><b class="num" style="color:var(--ok)">+${n(x.p)}</b></li>`; }).join('')
+    : '<li class="empty">أول من يسمّع اليوم يتصدر هنا.</li>';
+}
+const CHILD_KEY = 'nawabegh-child';
+const childId = () => { const c = lsGet(CHILD_KEY); return studentById(c) ? c : ''; };
+function renderFamily(){
+  const sel = $('fam-child');
+  const opts = '<option value="">— اختر —</option>' + [...S.students].sort((a, b) => a.name.localeCompare(b.name, 'ar')).map(st => `<option value="${esc(st.id)}">${esc(st.name)}</option>`).join('');
+  if (sel.dataset.h !== opts){ sel.innerHTML = opts; sel.dataset.h = opts; }
+  sel.value = childId();
+  const st = studentById(sel.value);
+  if (!st){ $('fam-card').innerHTML = '<p class="empty">اختر اسم ابنك من القائمة لتظهر بطاقته.</p>'; return; }
+  const t = teamById(st.team), cls = R.classes.find(c => c.id === t?.cls);
+  const wk = compute(weekRange()).stu, season = compute(seasonRange()).stu, td = compute([today(), today()]).stu, sk = streaks()[st.id] || { cur: 0, best: 0 };
+  const p = season[st.id] || 0, li = levelOf(p), L = LEVELS[li], nx = LEVELS[li + 1], pct = nx ? Math.round((p - L[1]) / (nx[1] - L[1]) * 100) : 100;
+  const rankIn = list => { const sorted = list.map(x => ({ x, p: wk[x.id] || 0 })).sort((a, b) => b.p - a.p); return { i: sorted.findIndex(r => r.x.id === st.id), sorted }; };
+  const mates = S.students.filter(x => x.team === st.team), clsMates = cls ? S.students.filter(x => teamById(x.team)?.cls === cls.id) : S.students;
+  const inTeam = rankIn(mates), inCls = rankIn(clsMates), mine = wk[st.id] || 0, above = inCls.sorted[inCls.i - 1];
+  const rival = inCls.i === 0 ? (inCls.sorted[1] ? `${st.name} في الصدارة هذا الأسبوع، متقدمًا بفارق ${n(mine - inCls.sorted[1].p)} نقطة` : `${st.name} في الصدارة هذا الأسبوع`)
+    : above.p === mine ? `متعادل مع ${above.x.name}، ونقطة واحدة تقدّمه عليه` : `باقي ${n(above.p - mine + 1)} نقطة ليتجاوز ${above.x.name}`;
+  const todays = S.entries.filter(e => e.date === today() && (e.sid === st.id || (isTeamEntry(e) && e.team === st.team))).sort((a, b) => (b.at || 0) - (a.at || 0));
+  const cup = classCup(weekRange()), myCls = cls ? cup.findIndex(c => c.id === cls.id) : -1;
+  $('fam-card').innerHTML = `<div class="fam-head" style="--c:${t?.color || '#178276'}"><div><h2>${esc(st.name)}</h2><span>${esc(t?.name || '')}${cls ? ' · ' + esc(cls.name) : ''}</span></div><span class="lv">مستوى ${esc(L[0])}</span></div>
+    <div class="fam-tiles">
+      <div><small>اليوم</small><b class="num">${n(td[st.id] || 0)}</b></div>
+      <div><small>هذا الأسبوع</small><b class="num">${n(mine)}</b></div>
+      <div><small>الشهر كله</small><b class="num">${n(p)}</b></div>
+      <div><small>ترتيبه في حلقته</small><b class="num">${n(inTeam.i + 1)} من ${n(mates.length)}</b></div>
+      <div><small>ترتيبه في ${cls ? 'فصله' : 'البرنامج'}</small><b class="num">${n(inCls.i + 1)} من ${n(clsMates.length)}</b></div>
+      <div><small>السلسلة</small><b class="num">${n(sk.cur)} ${sk.cur === 1 ? 'يوم' : 'أيام'}</b><small>الأطول ${n(sk.best)}</small></div>
+    </div>
+    <div class="fam-rival">${esc(rival)}</div>
+    <div class="card"><h2>${nx ? 'إلى مستوى ' + esc(nx[0]) : 'بلغ أعلى مستوى'}</h2>${nx ? `<div class="prog" style="--lc:${nx[2]};height:14px"><i style="width:${pct}%"></i></div><small class="muted">باقي ${n(nx[1] - p)} نقطة</small>` : ''}</div>
+    ${myCls >= 0 && cup.length > 1 ? `<div class="card"><h2>فصله في كأس الفصول</h2><p style="margin:0;font-weight:700">${esc(cls.name)} في المركز ${n(myCls + 1)} من ${n(cup.length)} هذا الأسبوع.</p></div>` : ''}
+    <div class="card"><h2>ما سجّله اليوم</h2><ul class="today">${todays.length ? todays.map(e => `<li><span class="muted">${esc(entryText(e))}</span>${e.pts ? `<b class="num" style="color:var(--ok)">+${n(e.pts)}</b>` : ''}</li>`).join('') : '<li class="empty">لم يُسجَّل له شيء اليوم بعد.</li>'}</ul></div>`;
+}
+$('fam-child').onchange = e => { lsSet(CHILD_KEY, e.target.value || null); renderFamily(); };
+$('vp-save').onclick = async () => {
+  const viewPin = toEn($('vp-pin').value.trim()), teacherPin = lsGet(CRED_KEY);
+  if (!/^\d{6,12}$/.test(viewPin)) return setMsg('vp-msg', 'الرمز ٦ أرقام على الأقل، أرقام فقط.', 'err');
+  if (!teacherPin) return setMsg('vp-msg', 'ادخل برمز المعلمين أولًا.', 'err');
+  try {
+    const r = await fetch(SHEET_API, { method: 'POST', body: JSON.stringify({ op: 'setViewPin', school: SCHOOL.school, pin: teacherPin, viewPin }) }).then(x => x.json());
+    if (r.error) throw r;
+    setMsg('vp-msg', 'حُفظ رمز الأسرة. انسخ الرسالة وأرسلها للأهالي.', 'good');
+    $('vp-share').hidden = false;
+    $('vp-share').value = 'دوري نوابغ المستقبل 🏆\nتابع ابنك ولوحة السباق لحظة بلحظة:\n' + location.origin + location.pathname + '#family\nرمز الأسرة: ' + viewPin;
+  } catch (e) { setMsg('vp-msg', ({ same_pin: 'رمز الأسرة يجب أن يختلف عن رمز المعلمين.', weak_pin: 'الرمز ٦ أرقام على الأقل.', read_only: 'هذا الجهاز دخل برمز الأسرة؛ ادخل برمز المعلمين.' })[e?.error] || 'تعذّر الحفظ، تحقق من الإنترنت.', 'err'); }
+};
 
 // ---- تحديات الفصول ----
 const METRICS = { rev: 'صفحة مراجعة', hifz: 'صفحة حفظ', bayt: 'بيتًا', points: 'نقطة', home: 'تسميعًا منزليًا' };
@@ -1051,7 +1161,7 @@ function renderAll(){
   document.querySelector('#v-board h1').textContent = 'سباق الفرق' + (curC ? ' · ' + clsName(curC) : '');
   const VV = { ...CF, half: CF.newQ * 2, ten: CF.rev * 10 };
   document.querySelectorAll('[data-v]').forEach(el => { el.textContent = n(VV[el.dataset.v] ?? 0); });
-  renderTotals(); renderChallenges(); renderSurprises(); renderBoard(); renderStudents(); renderPicker(); renderForm(); renderToday(); renderDaily(); renderDuel(); renderSetup();
+  renderTotals(); renderChallenges(); renderSurprises(); renderBoard(); renderFamily(); renderStudents(); renderPicker(); renderForm(); renderToday(); renderDaily(); renderDuel(); renderSetup();
   $('lv-list').innerHTML = LEVELS.slice(1).map(l => `<div style="--lc:${l[2]}">${l[0]}<small class="num">${n(l[1])} نقطة</small></div>`).join('');
 }
 
@@ -1152,9 +1262,11 @@ function nextPop(){
 $('pop').addEventListener('click', () => { clearTimeout(popTimer); popQ.length = 0; popTimer = null; $('pop').hidden = true; });
 
 // ---- التنقل ----
-const VIEWS = ['board','record','daily','duel','challenges','surprises','students','totals','rules','setup'];
+const VIEWS = ['board','family','record','daily','duel','challenges','surprises','students','totals','rules','setup'];
+const STAFF_VIEWS = ['record','daily','duel','challenges','surprises','students','setup'];
 function route(){
-  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'board';
+  let v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'board';
+  if (S.role === 'viewer' && STAFF_VIEWS.includes(v)) v = 'family';
   VIEWS.forEach(k => $('v-' + k).hidden = k !== v);
   document.querySelectorAll('nav a').forEach(a => a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
@@ -1392,7 +1504,7 @@ $('m-body').onclick = async ev => { const b = ev.target.closest('[data-rm]'); if
   body.dataset.arm = ''; try { await S.db.doc('students/' + id).delete(); } catch (e) {} };
 
 // ---- تحديث تلقائي لنسخة GitHub: الصفحة المفتوحة منذ الصباح تأخذ آخر إصدار وحدها ----
-const BUILD = '20261128003347';
+const BUILD = '20261128064212';
 if (BUILD !== 'dev') setInterval(async () => {
   try {
     const v = (await fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.text())).trim();
@@ -1487,8 +1599,15 @@ function attach(db){
     const fresh = seen.entries && !S.demo ? q.docChanges().filter(c => c.type === 'added' && !c.doc.metadata.fromCache && (c.doc.data().at || 0) > Date.now() - 60000).map(c => ({ id: c.doc.id, ...c.doc.data() })) : [];
     const onBoard = location.hash.slice(1) === 'board' || !location.hash;
     const before = seen.entries && !S.demo ? compute(weekRange()).teams.map(t => t.id) : null, recBefore = before ? records() : null;
+    const cupBefore = before ? classCup(weekRange()).map(c => c.id) : null;
     R.entries = q.docs.map(d => ({ id: d.id, ...d.data() })); seen.entries = 1; loaded(); sync();
     if (onBoard) fresh.forEach(announce);
+    const mineChild = childId(), mineTeam = studentById(mineChild)?.team;
+    if (location.hash.slice(1) === 'family' && mineChild) fresh.filter(e => e.sid === mineChild || (isTeamEntry(e) && e.team === mineTeam)).forEach(announce);
+    if (onBoard && cupBefore){ const after = classCup(weekRange());
+      after.forEach((c, i) => { const was = cupBefore.indexOf(c.id); if (was > i && c.avg > 0){ const passed = after[i + 1];
+        if (passed) popQ.push({ c: '#EC6A4E', ms: 4200, h: `<div class="big" style="color:var(--gold)">الفصل يتقدّم!</div><div class="nm">${esc(c.name)}</div><div class="muted">تجاوز ${esc(passed.name)} في كأس الفصول وصار ${n(i + 1)}</div>` }); } });
+      if (popQ.length && !popTimer) nextPop(); }
     if (onBoard && before && !S.demo){ announceOvertake(before, compute(weekRange()).teams); announceRecords(recBefore, records()); }
   }, fail);
   db.doc('settings/main').onSnapshot(d => { R.settings = d.exists ? d.data() : {}; seen.settings = 1; loaded(); sync(); }, fail);
@@ -1497,7 +1616,14 @@ function attach(db){
   let db = null; try { db = await window.claude?.use?.('db'); } catch (e) {}
   if (db) return attach(db);
   if (!SHEET_API.startsWith('https://')){ S.ready = true; renderAll(); return; }
-  const cred = savedCred() || await gate();
+  let cred = savedCred() || await gate();
+  let who = await sheetDb(SHEET_API, cred.school, cred.pin).check().catch(() => ({}));
+  if (who.error === 'pin'){ lsSet(CRED_KEY, null); cred = await gate(); who = await sheetDb(SHEET_API, cred.school, cred.pin).check().catch(() => ({})); }
+  // رمز الأسرة يفتح اللوحة وبطاقة الابن للقراءة فقط
+  S.role = who.role || 'teacher';
+  document.body.classList.toggle('viewer', S.role === 'viewer');
+  if (S.role === 'viewer' && (!location.hash || STAFF_VIEWS.includes(location.hash.slice(1)))) location.hash = '#family';
+  route();
   CLS_KEY = 'hifz-league-cls:' + cred.school;
   showSchool(cred);
   attach(sheetDb(SHEET_API, cred.school, cred.pin));
